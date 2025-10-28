@@ -1,0 +1,6 @@
+names:
+- question_region
+nc: 1
+path: C:\Users\avish\Music\yolo+ocr\datasets\corrected_question_detection
+train: images/train
+val: images/train

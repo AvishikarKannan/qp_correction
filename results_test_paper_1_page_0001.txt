@@ -1,0 +1,18 @@
+MCQ EXAM CORRECTION RESULTS
+==================================================
+
+QUESTION-BY-QUESTION ANALYSIS:
+------------------------------
+Q1: Student=C | Correct=C | Marks=1 ✓
+Q2: Student=A | Correct=A | Marks=1 ✓
+Q3: Student=C | Correct=C | Marks=1 ✓
+Q4: Student=B | Correct=B | Marks=1 ✓
+Q5: Student=B | Correct=B | Marks=1 ✓
+Q6: Student=A | Correct=A | Marks=1 ✓
+
+SUMMARY:
+----------
+Total Questions: 6
+Correct Answers: 6
+Total Marks: 6
+Percentage: 100.0%

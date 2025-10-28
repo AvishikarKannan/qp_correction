@@ -1,0 +1,81 @@
+{
+  "questions": [
+    {
+      "question_number": 1,
+      "question_type": "Multiple Choice",
+      "question_text": "Choose the correct subtraction sentence for the given picture.",
+      "student_answer": "C",
+      "correct_answer": "C (6-4=2)",
+      "marks_awarded": 1,
+      "max_marks": 1,
+      "feedback": "Correct!"
+    },
+    {
+      "question_number": 2,
+      "question_type": "Multiple Choice",
+      "question_text": "Raj has 0 candles. Diya has 4 candles. How many candles do they have altogether?",
+      "student_answer": "A",
+      "correct_answer": "A (4)",
+      "marks_awarded": 1,
+      "max_marks": 1,
+      "feedback": "Correct answer."
+    },
+    {
+      "question_number": 3,
+      "question_type": "Multiple Choice",
+      "question_text": "Choose the thing that will roll as well as slide.",
+      "student_answer": "C",
+      "correct_answer": "C",
+      "marks_awarded": 1,
+      "max_marks": 1,
+      "feedback": "Well done!"
+    },
+    {
+      "question_number": 4,
+      "question_type": "Multiple Choice",
+      "question_text": "Choose the pair that has different shapes.",
+      "student_answer": "B",
+      "correct_answer": "C",
+      "marks_awarded": 0,
+      "max_marks": 1,
+      "feedback": "Incorrect. The correct answer is C."
+    },
+    {
+      "question_number": 5,
+      "question_type": "Multiple Choice",
+      "question_text": "Which two numbers will add up to 5?",
+      "student_answer": "B",
+      "correct_answer": "B (4,1)",
+      "marks_awarded": 1,
+      "max_marks": 1,
+      "feedback": "Correct!"
+    },
+    {
+      "question_number": 6,
+      "question_type": "Multiple Choice",
+      "question_text": "Choose the solid shape that can be seen in this hut.",
+      "student_answer": "A",
+      "correct_answer": "A (cone)",
+      "marks_awarded": 1,
+      "max_marks": 1,
+      "feedback": "Correct!"
+    },
+    {
+      "question_number": 7,
+      "question_type": "Fill in the blank",
+      "question_text": "The number of jumps needed to reach 0 from 6 is ____",
+      "student_answer": "6",
+      "correct_answer": "6",
+      "marks_awarded": 1,
+      "max_marks": 1,
+      "feedback": "Correct answer"
+    }
+  ],
+  "summary": {
+    "total_questions": 7,
+    "total_marks_awarded": 6,
+    "total_max_marks": 7,
+    "percentage": 85.71,
+    "grade": "B+"
+  }
+}

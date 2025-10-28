@@ -1,0 +1,61 @@
+AUTONOMOUS EXAM CORRECTION RESULTS
+==================================================
+
+DETAILED QUESTION ANALYSIS:
+----------------------------------------
+
+Q1 (Multiple Choice):
+  Question: Choose the correct subtraction sentence for the given picture.
+  Student Answer: C
+  Correct Answer: C (6-4=2)
+  Score: 1/1
+  Feedback: Correct!
+
+Q2 (Multiple Choice):
+  Question: Raj has 0 candles. Diya has 4 candles. How many candles do they have altogether?
+  Student Answer: A
+  Correct Answer: A (4)
+  Score: 1/1
+  Feedback: Correct answer.
+
+Q3 (Multiple Choice):
+  Question: Choose the thing that will roll as well as slide.
+  Student Answer: C
+  Correct Answer: C
+  Score: 1/1
+  Feedback: Well done!
+
+Q4 (Multiple Choice):
+  Question: Choose the pair that has different shapes.
+  Student Answer: B
+  Correct Answer: C
+  Score: 0/1
+  Feedback: Incorrect. The correct answer is C.
+
+Q5 (Multiple Choice):
+  Question: Which two numbers will add up to 5?
+  Student Answer: B
+  Correct Answer: B (4,1)
+  Score: 1/1
+  Feedback: Correct!
+
+Q6 (Multiple Choice):
+  Question: Choose the solid shape that can be seen in this hut.
+  Student Answer: A
+  Correct Answer: A (cone)
+  Score: 1/1
+  Feedback: Correct!
+
+Q7 (Fill in the blank):
+  Question: The number of jumps needed to reach 0 from 6 is ____
+  Student Answer: 6
+  Correct Answer: 6
+  Score: 1/1
+  Feedback: Correct answer
+
+OVERALL SUMMARY:
+--------------------
+Total Questions: 7
+Total Score: 6/7
+Percentage: 85.71%
+Grade: B+

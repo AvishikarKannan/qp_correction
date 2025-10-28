@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Results Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .controls {
+            padding: 20px 30px;
+            background: #f8f9fa;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .file-input {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .file-input input[type="file"] {
+            padding: 10px;
+            border: 2px dashed #4facfe;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: transform 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 30px;
+            background: #f8f9fa;
+        }
+
+        .summary-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            text-align: center;
+            border-left: 4px solid #4facfe;
+        }
+
+        .summary-card h3 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .summary-card .value {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #4facfe;
+            margin-bottom: 5px;
+        }
+
+        .summary-card .label {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .results-section {
+            padding: 30px;
+        }
+
+        .section-title {
+            font-size: 1.8em;
+            color: #333;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #4facfe;
+        }
+
+        .results-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .results-table th {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .results-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .results-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .question-type {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.8em;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .type-mcq { background: #e3f2fd; color: #1976d2; }
+        .type-fill { background: #f3e5f5; color: #7b1fa2; }
+        .type-tf { background: #e8f5e8; color: #388e3c; }
+        .type-matching { background: #fff3e0; color: #f57c00; }
+
+        .score {
+            font-weight: bold;
+            padding: 6px 12px;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .score-full { background: #c8e6c9; color: #2e7d32; }
+        .score-partial { background: #ffecb3; color: #f57c00; }
+        .score-zero { background: #ffcdd2; color: #d32f2f; }
+
+        .feedback {
+            max-width: 200px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .no-data {
+            text-align: center;
+            padding: 50px;
+            color: #666;
+            font-size: 1.2em;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 50px;
+            color: #4facfe;
+            font-size: 1.2em;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                border-radius: 10px;
+            }
+            
+            .header {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .results-table {
+                font-size: 0.9em;
+            }
+            
+            .results-table th,
+            .results-table td {
+                padding: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 Exam Results Dashboard</h1>
+            <p>Autonomous AI-Powered Exam Correction Results</p>
+        </div>
+
+        <div class="controls">
+            <div class="file-input">
+                <input type="file" id="csvFile" accept=".csv" placeholder="Select CSV file...">
+                <button class="btn" onclick="loadCSV()">📁 Load Results</button>
+                <button class="btn" onclick="loadSampleData()">🧪 Load Sample Data</button>
+            </div>
+        </div>
+
+        <div class="summary-cards" id="summaryCards" style="display: none;">
+            <div class="summary-card">
+                <h3>Total Questions</h3>
+                <div class="value" id="totalQuestions">0</div>
+                <div class="label">Questions Analyzed</div>
+            </div>
+            <div class="summary-card">
+                <h3>Score</h3>
+                <div class="value" id="totalScore">0/0</div>
+                <div class="label">Marks Awarded</div>
+            </div>
+            <div class="summary-card">
+                <h3>Percentage</h3>
+                <div class="value" id="percentage">0%</div>
+                <div class="label">Overall Performance</div>
+            </div>
+            <div class="summary-card">
+                <h3>Grade</h3>
+                <div class="value" id="grade">-</div>
+                <div class="label">Performance Level</div>
+            </div>
+        </div>
+
+        <div class="results-section">
+            <h2 class="section-title">📝 Detailed Question Analysis</h2>
+            <div id="resultsContainer">
+                <div class="no-data">
+                    📂 No exam results loaded. Please select a CSV file to view results.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let examData = [];
+
+        function loadCSV() {
+            const fileInput = document.getElementById('csvFile');
+            const file = fileInput.files[0];
+            
+            if (!file) {
+                alert('Please select a CSV file first!');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const csv = e.target.result;
+                parseCSV(csv);
+            };
+            reader.readAsText(file);
+        }
+
+        function parseCSV(csv) {
+            const lines = csv.trim().split('\n');
+            const headers = lines[0].split(',');
+            
+            examData = [];
+            
+            for (let i = 1; i < lines.length; i++) {
+                const values = lines[i].split(',');
+                const row = {};
+                
+                headers.forEach((header, index) => {
+                    row[header.trim()] = values[index] ? values[index].trim() : '';
+                });
+                
+                examData.push(row);
+            }
+            
+            displayResults();
+        }
+
+        function loadSampleData() {
+            // Sample data for demonstration
+            examData = [
+                {
+                    question_number: '1',
+                    question_type: 'Multiple Choice',
+                    question_text: 'What is the capital of France?',
+                    student_answer: 'A',
+                    correct_answer: 'A (Paris)',
+                    marks_awarded: '1',
+                    max_marks: '1',
+                    feedback: 'Correct answer'
+                },
+                {
+                    question_number: '2',
+                    question_type: 'Fill in the blank',
+                    question_text: 'The chemical symbol for water is ____',
+                    student_answer: 'H2O',
+                    correct_answer: 'H2O',
+                    marks_awarded: '1',
+                    max_marks: '1',
+                    feedback: 'Perfect answer'
+                },
+                {
+                    question_number: '3',
+                    question_type: 'True/False',
+                    question_text: 'The Earth is flat.',
+                    student_answer: 'False',
+                    correct_answer: 'False',
+                    marks_awarded: '1',
+                    max_marks: '1',
+                    feedback: 'Correct - Earth is spherical'
+                },
+                {
+                    question_number: '4',
+                    question_type: 'Multiple Choice',
+                    question_text: 'Which planet is closest to the Sun?',
+                    student_answer: 'B',
+                    correct_answer: 'A (Mercury)',
+                    marks_awarded: '0',
+                    max_marks: '1',
+                    feedback: 'Incorrect - Mercury is closest to the Sun'
+                }
+            ];
+            
+            displayResults();
+        }
+
+        function displayResults() {
+            if (examData.length === 0) {
+                document.getElementById('resultsContainer').innerHTML = 
+                    '<div class="no-data">📂 No data found in the selected file.</div>';
+                return;
+            }
+
+            // Calculate summary statistics
+            const totalQuestions = examData.length;
+            const totalMarksAwarded = examData.reduce((sum, row) => sum + parseFloat(row.marks_awarded || 0), 0);
+            const totalMaxMarks = examData.reduce((sum, row) => sum + parseFloat(row.max_marks || 0), 0);
+            const percentage = totalMaxMarks > 0 ? ((totalMarksAwarded / totalMaxMarks) * 100).toFixed(1) : 0;
+            
+            // Determine grade
+            let grade = 'F';
+            if (percentage >= 90) grade = 'A+';
+            else if (percentage >= 85) grade = 'A';
+            else if (percentage >= 80) grade = 'B+';
+            else if (percentage >= 75) grade = 'B';
+            else if (percentage >= 70) grade = 'C+';
+            else if (percentage >= 65) grade = 'C';
+            else if (percentage >= 60) grade = 'D';
+
+            // Update summary cards
+            document.getElementById('totalQuestions').textContent = totalQuestions;
+            document.getElementById('totalScore').textContent = `${totalMarksAwarded}/${totalMaxMarks}`;
+            document.getElementById('percentage').textContent = `${percentage}%`;
+            document.getElementById('grade').textContent = grade;
+            document.getElementById('summaryCards').style.display = 'grid';
+
+            // Create results table
+            let tableHTML = `
+                <table class="results-table">
+                    <thead>
+                        <tr>
+                            <th>Q#</th>
+                            <th>Type</th>
+                            <th>Question</th>
+                            <th>Student Answer</th>
+                            <th>Correct Answer</th>
+                            <th>Score</th>
+                            <th>Feedback</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+
+            examData.forEach(row => {
+                const questionType = row.question_type || 'Unknown';
+                const typeClass = getTypeClass(questionType);
+                const scoreClass = getScoreClass(parseFloat(row.marks_awarded || 0), parseFloat(row.max_marks || 1));
+                
+                tableHTML += `
+                    <tr>
+                        <td><strong>${row.question_number}</strong></td>
+                        <td><span class="question-type ${typeClass}">${questionType}</span></td>
+                        <td title="${row.question_text}">${truncateText(row.question_text, 50)}</td>
+                        <td><strong>${row.student_answer}</strong></td>
+                        <td>${row.correct_answer}</td>
+                        <td><span class="score ${scoreClass}">${row.marks_awarded}/${row.max_marks}</span></td>
+                        <td class="feedback" title="${row.feedback}">${truncateText(row.feedback, 30)}</td>
+                    </tr>
+                `;
+            });
+
+            tableHTML += '</tbody></table>';
+            document.getElementById('resultsContainer').innerHTML = tableHTML;
+        }
+
+        function getTypeClass(type) {
+            const typeMap = {
+                'Multiple Choice': 'type-mcq',
+                'Fill in the blank': 'type-fill',
+                'True/False': 'type-tf',
+                'Matching': 'type-matching'
+            };
+            return typeMap[type] || 'type-mcq';
+        }
+
+        function getScoreClass(awarded, max) {
+            const ratio = awarded / max;
+            if (ratio === 1) return 'score-full';
+            if (ratio > 0) return 'score-partial';
+            return 'score-zero';
+        }
+
+        function truncateText(text, maxLength) {
+            if (!text) return '';
+            return text.length > maxLength ? text.substring(0, maxLength) + '...' : text;
+        }
+
+        // Auto-load if CSV files are available
+        window.onload = function() {
+            // Try to load the most recent autonomous results
+            const sampleFiles = [
+                'autonomous_results_test_paper_1_page_0001.csv',
+                'autonomous_results_test_paper_1_page_0002.csv'
+            ];
+            
+            // For demo purposes, show sample data
+            setTimeout(() => {
+                if (examData.length === 0) {
+                    loadSampleData();
+                }
+            }, 1000);
+        };
+    </script>
+</body>
+</html>

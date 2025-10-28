@@ -1,0 +1,46 @@
+{
+  "student_answers": [
+    {
+      "question_number": 1,
+      "student_answer": "No Answer",
+      "correct_answer": "C",
+      "marks_awarded": 0
+    },
+    {
+      "question_number": 2,
+      "student_answer": "No Answer",
+      "correct_answer": "A",
+      "marks_awarded": 0
+    },
+    {
+      "question_number": 3,
+      "student_answer": "No Answer",
+      "correct_answer": "C",
+      "marks_awarded": 0
+    },
+    {
+      "question_number": 4,
+      "student_answer": "No Answer",
+      "correct_answer": "B",
+      "marks_awarded": 0
+    },
+    {
+      "question_number": 5,
+      "student_answer": "No Answer",
+      "correct_answer": "B",
+      "marks_awarded": 0
+    },
+    {
+      "question_number": 6,
+      "student_answer": "No Answer",
+      "correct_answer": "A",
+      "marks_awarded": 0
+    }
+  ],
+  "summary": {
+    "total_questions": 6,
+    "correct_answers": 0,
+    "total_marks": 0,
+    "percentage": 0.0
+  }
+}

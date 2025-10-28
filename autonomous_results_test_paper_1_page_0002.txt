@@ -1,0 +1,117 @@
+AUTONOMOUS EXAM CORRECTION RESULTS
+==================================================
+
+DETAILED QUESTION ANALYSIS:
+----------------------------------------
+
+Q13 (True/False):
+  Question: There are 0 balloons
+  Student Answer: False
+  Correct Answer: False
+  Score: 1/1
+  Feedback: Correct
+
+Q14 (True/False):
+  Question: 4 + 2 = 7
+  Student Answer: False
+  Correct Answer: False
+  Score: 1/1
+  Feedback: Correct
+
+Q15 (True/False):
+  Question: A square is a solid shape
+  Student Answer: False
+  Correct Answer: False
+  Score: 1/1
+  Feedback: Correct
+
+Q16 (True/False):
+  Question: A cylinder has both rectangle and circle faces
+  Student Answer: True
+  Correct Answer: True
+  Score: 1/1
+  Feedback: Correct
+
+Q17 (True/False):
+  Question: 8 minus 2 equals 6
+  Student Answer: True
+  Correct Answer: True
+  Score: 1/1
+  Feedback: Correct
+
+Q18 (True/False):
+  Question: The mangoes are inside the bowl
+  Student Answer: True
+  Correct Answer: True
+  Score: 1/1
+  Feedback: Correct
+
+Q19 (Matching):
+  Question: Match the shape with 3 corners
+  Student Answer: 23
+  Correct Answer: 23
+  Score: 1/1
+  Feedback: Correct
+
+Q20 (Matching):
+  Question: Match the shape with circle
+  Student Answer: 21
+  Correct Answer: 21
+  Score: 1/1
+  Feedback: Correct
+
+Q21 (Matching):
+  Question: Match the shape with both straight lines and curves
+  Student Answer: 19
+  Correct Answer: 19
+  Score: 1/1
+  Feedback: Correct
+
+Q22 (Matching):
+  Question: Match the shape with sphere
+  Student Answer: 24
+  Correct Answer: 24
+  Score: 1/1
+  Feedback: Correct
+
+Q23 (Matching):
+  Question: Match the shape with 5 sides
+  Student Answer: 22
+  Correct Answer: 22
+  Score: 1/1
+  Feedback: Correct
+
+Q24 (Matching):
+  Question: Match the shape with only straight lines
+  Student Answer: 20
+  Correct Answer: 20
+  Score: 1/1
+  Feedback: Correct
+
+Q25 (Fill in the blank):
+  Question: Write the subtraction sentence for the picture
+  Student Answer: 7-2=5
+  Correct Answer: 7-2=5
+  Score: 1/1
+  Feedback: Correct
+
+Q26 (Fill in the blank):
+  Question: Write the subtraction sentence for the picture
+  Student Answer: 5-1=4
+  Correct Answer: 5-1=4
+  Score: 1/1
+  Feedback: Correct
+
+Q27 (Fill in the blank):
+  Question: Write the flat shapes that he will get on tracing them
+  Student Answer: cirele
+  Correct Answer: circle
+  Score: 0.5/1
+  Feedback: Spelling mistake
+
+OVERALL SUMMARY:
+--------------------
+Total Questions: 15
+Total Score: 14.5/15
+Percentage: 96.67%
+Grade: A

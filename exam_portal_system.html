@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Management System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            color: #ffffff;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            padding: 30px 0;
+            border-bottom: 2px solid #7c3aed;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            color: #a855f7;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            color: #cbd5e1;
+        }
+
+        .portal-selector {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .portal-btn {
+            background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 200px;
+        }
+
+        .portal-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(124, 58, 237, 0.3);
+        }
+
+        .portal-btn.active {
+            background: linear-gradient(135deg, #a855f7 0%, #c084fc 100%);
+            box-shadow: 0 5px 15px rgba(168, 85, 247, 0.4);
+        }
+
+        .portal {
+            display: none;
+            background: rgba(30, 41, 59, 0.8);
+            border-radius: 15px;
+            padding: 30px;
+            border: 1px solid #475569;
+        }
+
+        .portal.active {
+            display: block;
+        }
+
+        .portal h2 {
+            color: #a855f7;
+            font-size: 2em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        /* Exam Scan Portal Styles */
+        .upload-section {
+            background: rgba(15, 23, 42, 0.6);
+            border: 2px dashed #7c3aed;
+            border-radius: 10px;
+            padding: 40px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .upload-section h3 {
+            color: #c084fc;
+            margin-bottom: 20px;
+        }
+
+        .file-input-wrapper {
+            position: relative;
+            display: inline-block;
+            margin: 20px 0;
+        }
+
+        .file-input {
+            opacity: 0;
+            position: absolute;
+            z-index: -1;
+        }
+
+        .file-input-label {
+            background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .file-input-label:hover {
+            transform: translateY(-2px);
+        }
+
+        .student-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .input-group label {
+            color: #c084fc;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .input-group input {
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid #475569;
+            border-radius: 8px;
+            padding: 12px;
+            color: white;
+            font-size: 1em;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #7c3aed;
+            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+        }
+
+        .scan-btn {
+            background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .scan-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .scan-btn:disabled {
+            background: #374151;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .progress-section {
+            display: none;
+            background: rgba(15, 23, 42, 0.6);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .progress-bar {
+            background: #374151;
+            border-radius: 10px;
+            height: 8px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #7c3aed, #a855f7);
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* Admin Portal Styles */
+        .admin-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .search-box {
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid #475569;
+            border-radius: 8px;
+            padding: 12px;
+            color: white;
+            font-size: 1em;
+            min-width: 300px;
+        }
+
+        .search-box:focus {
+            outline: none;
+            border-color: #7c3aed;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .filter-btn {
+            background: rgba(124, 58, 237, 0.2);
+            color: #c084fc;
+            border: 1px solid #7c3aed;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: #7c3aed;
+            color: white;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid #475569;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            color: #c084fc;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .stat-card .value {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #a855f7;
+            margin-bottom: 5px;
+        }
+
+        .stat-card .label {
+            color: #94a3b8;
+            font-size: 0.9em;
+        }
+
+        .students-table {
+            background: rgba(15, 23, 42, 0.6);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid #475569;
+        }
+
+        .table-header {
+            background: rgba(124, 58, 237, 0.3);
+            padding: 15px 20px;
+            border-bottom: 1px solid #475569;
+        }
+
+        .table-header h3 {
+            color: #c084fc;
+            font-size: 1.2em;
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .table th {
+            background: rgba(124, 58, 237, 0.2);
+            color: #c084fc;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            border-bottom: 1px solid #475569;
+        }
+
+        .table td {
+            padding: 15px;
+            border-bottom: 1px solid #334155;
+            color: #e2e8f0;
+        }
+
+        .table tr:hover {
+            background: rgba(124, 58, 237, 0.1);
+        }
+
+        .performance-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .performance-excellent { background: #065f46; color: #10b981; }
+        .performance-good { background: #1e40af; color: #3b82f6; }
+        .performance-average { background: #b45309; color: #f59e0b; }
+        .performance-poor { background: #991b1b; color: #ef4444; }
+
+        .action-btn {
+            background: rgba(124, 58, 237, 0.2);
+            color: #c084fc;
+            border: 1px solid #7c3aed;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8em;
+            transition: all 0.3s ease;
+        }
+
+        .action-btn:hover {
+            background: #7c3aed;
+            color: white;
+        }
+
+        .no-data {
+            text-align: center;
+            padding: 50px;
+            color: #94a3b8;
+            font-size: 1.1em;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 50px;
+            color: #a855f7;
+            font-size: 1.1em;
+        }
+
+        @media (max-width: 768px) {
+            .portal-selector {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .student-info {
+                grid-template-columns: 1fr;
+            }
+
+            .admin-controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-box {
+                min-width: auto;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .table {
+                font-size: 0.9em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Exam Management System</h1>
+            <p>AI-Powered Autonomous Exam Correction Platform</p>
+        </div>
+
+        <div class="portal-selector">
+            <button class="portal-btn active" onclick="switchPortal('scan')">Exam Scan Portal</button>
+            <button class="portal-btn" onclick="switchPortal('admin')">Admin Portal</button>
+        </div>
+
+        <!-- Exam Scan Portal -->
+        <div id="scanPortal" class="portal active">
+            <h2>Exam Scan Portal</h2>
+            
+            <div class="upload-section">
+                <h3>Upload Answer Sheet</h3>
+                <p>Select an image file of the completed answer sheet for AI analysis</p>
+                
+                <div class="file-input-wrapper">
+                    <input type="file" id="answerSheet" class="file-input" accept="image/*" onchange="handleFileSelect(event)">
+                    <label for="answerSheet" class="file-input-label">Choose Answer Sheet</label>
+                </div>
+                
+                <div id="filePreview" style="margin-top: 20px; display: none;">
+                    <img id="previewImage" style="max-width: 300px; max-height: 200px; border-radius: 8px;">
+                    <p id="fileName" style="margin-top: 10px; color: #c084fc;"></p>
+                </div>
+            </div>
+
+            <div class="student-info">
+                <div class="input-group">
+                    <label for="studentName">Student Name</label>
+                    <input type="text" id="studentName" placeholder="Enter student name">
+                </div>
+                <div class="input-group">
+                    <label for="studentId">Student ID</label>
+                    <input type="text" id="studentId" placeholder="Enter student ID">
+                </div>
+                <div class="input-group">
+                    <label for="examName">Exam Name</label>
+                    <input type="text" id="examName" placeholder="Enter exam name">
+                </div>
+                <div class="input-group">
+                    <label for="examDate">Exam Date</label>
+                    <input type="date" id="examDate">
+                </div>
+            </div>
+
+            <button class="scan-btn" id="scanButton" onclick="startScan()" disabled>
+                Start AI Analysis
+            </button>
+
+            <div class="progress-section" id="progressSection">
+                <h4 style="color: #c084fc; margin-bottom: 10px;">Processing Answer Sheet...</h4>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <p id="progressText" style="color: #94a3b8; margin-top: 10px;">Initializing AI analysis...</p>
+            </div>
+        </div>
+
+        <!-- Admin Portal -->
+        <div id="adminPortal" class="portal">
+            <h2>Admin Dashboard</h2>
+
+            <div class="admin-controls">
+                <input type="text" class="search-box" placeholder="Search students..." id="searchBox" onkeyup="filterStudents()">
+                <div class="filter-buttons">
+                    <button class="filter-btn active" onclick="filterByPerformance('all')">All</button>
+                    <button class="filter-btn" onclick="filterByPerformance('excellent')">Excellent</button>
+                    <button class="filter-btn" onclick="filterByPerformance('good')">Good</button>
+                    <button class="filter-btn" onclick="filterByPerformance('average')">Average</button>
+                    <button class="filter-btn" onclick="filterByPerformance('poor')">Poor</button>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Total Students</h3>
+                    <div class="value" id="totalStudents">0</div>
+                    <div class="label">Exams Processed</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Average Score</h3>
+                    <div class="value" id="averageScore">0%</div>
+                    <div class="label">Class Performance</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Highest Score</h3>
+                    <div class="value" id="highestScore">0%</div>
+                    <div class="label">Best Performance</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Completion Rate</h3>
+                    <div class="value" id="completionRate">0%</div>
+                    <div class="label">Submitted Exams</div>
+                </div>
+            </div>
+
+            <div class="students-table">
+                <div class="table-header">
+                    <h3>Student Performance Records</h3>
+                </div>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Student Name</th>
+                            <th>Student ID</th>
+                            <th>Exam</th>
+                            <th>Date</th>
+                            <th>Score</th>
+                            <th>Performance</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentsTableBody">
+                        <tr>
+                            <td colspan="7" class="no-data">No student records found. Process some answer sheets to see results.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let studentsData = [];
+        let currentFilter = 'all';
+
+        // Load existing data from API and localStorage
+        async function loadStudentsData() {
+            try {
+                // Try to load from API first
+                const response = await fetch('/api/results');
+                const result = await response.json();
+                
+                if (result.success) {
+                    // Convert API format to local format
+                    studentsData = result.results.map(item => ({
+                        id: item.id,
+                        name: item.student_name,
+                        studentId: item.student_id,
+                        exam: item.exam_name,
+                        date: item.exam_date,
+                        score: item.score,
+                        totalQuestions: item.total_questions,
+                        correctAnswers: item.correct_answers,
+                        performance: getPerformanceLevel(item.score),
+                        processedAt: item.processed_at
+                    }));
+                    
+                    saveStudentsData();
+                    updateAdminDashboard();
+                    return;
+                }
+            } catch (error) {
+                console.log('API not available, loading from localStorage');
+            }
+            
+            // Fallback to localStorage
+            const saved = localStorage.getItem('studentsData');
+            if (saved) {
+                studentsData = JSON.parse(saved);
+                updateAdminDashboard();
+            }
+        }
+
+        // Save data to localStorage
+        function saveStudentsData() {
+            localStorage.setItem('studentsData', JSON.stringify(studentsData));
+        }
+
+        // Switch between portals
+        function switchPortal(portal) {
+            // Update buttons
+            document.querySelectorAll('.portal-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Update portals
+            document.querySelectorAll('.portal').forEach(p => p.classList.remove('active'));
+            
+            if (portal === 'scan') {
+                document.getElementById('scanPortal').classList.add('active');
+            } else {
+                document.getElementById('adminPortal').classList.add('active');
+                updateAdminDashboard();
+            }
+        }
+
+        // Handle file selection
+        function handleFileSelect(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('previewImage').src = e.target.result;
+                    document.getElementById('fileName').textContent = file.name;
+                    document.getElementById('filePreview').style.display = 'block';
+                    checkScanButton();
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Check if scan button should be enabled
+        function checkScanButton() {
+            const file = document.getElementById('answerSheet').files[0];
+            const name = document.getElementById('studentName').value.trim();
+            const id = document.getElementById('studentId').value.trim();
+            
+            document.getElementById('scanButton').disabled = !(file && name && id);
+        }
+
+        // Add event listeners to inputs
+        document.getElementById('studentName').addEventListener('input', checkScanButton);
+        document.getElementById('studentId').addEventListener('input', checkScanButton);
+
+        // Start scan process
+        async function startScan() {
+            const file = document.getElementById('answerSheet').files[0];
+            const studentName = document.getElementById('studentName').value.trim();
+            const studentId = document.getElementById('studentId').value.trim();
+            const examName = document.getElementById('examName').value.trim() || 'General Exam';
+            const examDate = document.getElementById('examDate').value || new Date().toISOString().split('T')[0];
+
+            // Show progress
+            document.getElementById('progressSection').style.display = 'block';
+            document.getElementById('scanButton').disabled = true;
+
+            try {
+                // Create form data
+                const formData = new FormData();
+                formData.append('file', file);
+                formData.append('studentName', studentName);
+                formData.append('studentId', studentId);
+                formData.append('examName', examName);
+                formData.append('examDate', examDate);
+
+                // Update progress
+                updateProgress(20, 'Uploading answer sheet...');
+
+                // Send to API
+                const response = await fetch('/api/upload', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                updateProgress(60, 'Processing with AI...');
+
+                const result = await response.json();
+
+                if (result.success) {
+                    updateProgress(100, 'Processing complete!');
+
+                    // Extract results
+                    const aiResults = result.results;
+                    const summary = aiResults.summary;
+
+                    // Add to students data
+                    const studentRecord = {
+                        id: result.result_id,
+                        name: studentName,
+                        studentId: studentId,
+                        exam: examName,
+                        date: examDate,
+                        score: summary.percentage,
+                        totalQuestions: summary.total_questions,
+                        correctAnswers: summary.correct_answers,
+                        performance: getPerformanceLevel(summary.percentage),
+                        details: aiResults.questions,
+                        processedAt: aiResults.processed_at
+                    };
+
+                    studentsData.push(studentRecord);
+                    saveStudentsData();
+
+                    // Reset form
+                    resetScanForm();
+
+                    // Show success message
+                    alert(`Exam processed successfully!\nStudent: ${studentName}\nScore: ${summary.percentage}%\nGrade: ${summary.grade || 'N/A'}`);
+
+                    // Switch to admin portal to show results
+                    switchPortal('admin');
+                    document.querySelectorAll('.portal-btn')[1].click();
+
+                } else {
+                    throw new Error(result.error || 'Processing failed');
+                }
+
+            } catch (error) {
+                console.error('Error processing exam:', error);
+                alert(`Error processing exam: ${error.message}`);
+                
+                // Reset UI
+                document.getElementById('progressSection').style.display = 'none';
+                document.getElementById('scanButton').disabled = false;
+            }
+        }
+
+        // Update progress display
+        function updateProgress(percentage, message) {
+            document.getElementById('progressFill').style.width = `${percentage}%`;
+            document.getElementById('progressText').textContent = message;
+        }
+
+        // Generate mock exam results
+        function generateMockResults() {
+            const totalQuestions = Math.floor(Math.random() * 10) + 15; // 15-25 questions
+            const correctAnswers = Math.floor(Math.random() * totalQuestions * 0.4) + Math.floor(totalQuestions * 0.6); // 60-100% correct
+            const percentage = Math.round((correctAnswers / totalQuestions) * 100);
+
+            const questions = [];
+            for (let i = 1; i <= totalQuestions; i++) {
+                questions.push({
+                    number: i,
+                    type: ['Multiple Choice', 'Fill in the blank', 'True/False'][Math.floor(Math.random() * 3)],
+                    correct: Math.random() > (1 - correctAnswers / totalQuestions)
+                });
+            }
+
+            return {
+                totalQuestions,
+                correctAnswers,
+                percentage,
+                questions
+            };
+        }
+
+        // Get performance level based on percentage
+        function getPerformanceLevel(percentage) {
+            if (percentage >= 90) return 'excellent';
+            if (percentage >= 75) return 'good';
+            if (percentage >= 60) return 'average';
+            return 'poor';
+        }
+
+        // Reset scan form
+        function resetScanForm() {
+            document.getElementById('answerSheet').value = '';
+            document.getElementById('studentName').value = '';
+            document.getElementById('studentId').value = '';
+            document.getElementById('examName').value = '';
+            document.getElementById('examDate').value = '';
+            document.getElementById('filePreview').style.display = 'none';
+            document.getElementById('progressSection').style.display = 'none';
+            document.getElementById('scanButton').disabled = true;
+        }
+
+        // Update admin dashboard
+        function updateAdminDashboard() {
+            updateStats();
+            updateStudentsTable();
+        }
+
+        // Update statistics
+        function updateStats() {
+            const total = studentsData.length;
+            const avgScore = total > 0 ? Math.round(studentsData.reduce((sum, s) => sum + s.score, 0) / total) : 0;
+            const highScore = total > 0 ? Math.max(...studentsData.map(s => s.score)) : 0;
+            const completion = 100; // Assuming all processed exams are complete
+
+            document.getElementById('totalStudents').textContent = total;
+            document.getElementById('averageScore').textContent = `${avgScore}%`;
+            document.getElementById('highestScore').textContent = `${highScore}%`;
+            document.getElementById('completionRate').textContent = `${completion}%`;
+        }
+
+        // Update students table
+        function updateStudentsTable() {
+            const tbody = document.getElementById('studentsTableBody');
+            
+            if (studentsData.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" class="no-data">No student records found. Process some answer sheets to see results.</td></tr>';
+                return;
+            }
+
+            let filteredData = studentsData;
+            
+            // Apply performance filter
+            if (currentFilter !== 'all') {
+                filteredData = studentsData.filter(s => s.performance === currentFilter);
+            }
+
+            // Apply search filter
+            const searchTerm = document.getElementById('searchBox').value.toLowerCase();
+            if (searchTerm) {
+                filteredData = filteredData.filter(s => 
+                    s.name.toLowerCase().includes(searchTerm) ||
+                    s.studentId.toLowerCase().includes(searchTerm) ||
+                    s.exam.toLowerCase().includes(searchTerm)
+                );
+            }
+
+            tbody.innerHTML = filteredData.map(student => `
+                <tr>
+                    <td><strong>${student.name}</strong></td>
+                    <td>${student.studentId}</td>
+                    <td>${student.exam}</td>
+                    <td>${student.date}</td>
+                    <td><strong>${student.score}%</strong> (${student.correctAnswers}/${student.totalQuestions})</td>
+                    <td><span class="performance-badge performance-${student.performance}">${student.performance}</span></td>
+                    <td>
+                        <button class="action-btn" onclick="viewDetails(${student.id})">View Details</button>
+                        <button class="action-btn" onclick="deleteRecord(${student.id})">Delete</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Filter students by performance
+        function filterByPerformance(level) {
+            currentFilter = level;
+            
+            // Update button states
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            updateStudentsTable();
+        }
+
+        // Filter students by search
+        function filterStudents() {
+            updateStudentsTable();
+        }
+
+        // View student details
+        function viewDetails(studentId) {
+            const student = studentsData.find(s => s.id === studentId);
+            if (student) {
+                let details = `Student: ${student.name} (${student.studentId})\n`;
+                details += `Exam: ${student.exam}\n`;
+                details += `Date: ${student.date}\n`;
+                details += `Score: ${student.score}% (${student.correctAnswers}/${student.totalQuestions})\n\n`;
+                details += `Question Breakdown:\n`;
+                
+                const correct = student.details.filter(q => q.correct).length;
+                const incorrect = student.details.length - correct;
+                details += `Correct: ${correct}\n`;
+                details += `Incorrect: ${incorrect}`;
+                
+                alert(details);
+            }
+        }
+
+        // Delete student record
+        function deleteRecord(studentId) {
+            if (confirm('Are you sure you want to delete this record?')) {
+                studentsData = studentsData.filter(s => s.id !== studentId);
+                saveStudentsData();
+                updateAdminDashboard();
+            }
+        }
+
+        // Initialize the application
+        window.onload = function() {
+            loadStudentsData();
+            
+            // Set today's date as default
+            document.getElementById('examDate').value = new Date().toISOString().split('T')[0];
+        };
+    </script>
+</body>
+</html>

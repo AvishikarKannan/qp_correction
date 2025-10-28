@@ -1,0 +1,8 @@
+question_number,question_type,question_text,student_answer,correct_answer,marks_awarded,max_marks,feedback
+1,Multiple Choice,Choose the correct subtraction sentence for the given picture.,C,C (6-4=2),1,1,Correct!
+2,Multiple Choice,Raj has 0 candles. Diya has 4 candles. How many candles do they have altogether?,A,A (4),1,1,Correct answer.
+3,Multiple Choice,Choose the thing that will roll as well as slide.,C,C,1,1,Well done!
+4,Multiple Choice,Choose the pair that has different shapes.,B,C,0,1,Incorrect. The correct answer is C.
+5,Multiple Choice,Which two numbers will add up to 5?,B,"B (4,1)",1,1,Correct!
+6,Multiple Choice,Choose the solid shape that can be seen in this hut.,A,A (cone),1,1,Correct!
+7,Fill in the blank,The number of jumps needed to reach 0 from 6 is ____,6,6,1,1,Correct answer

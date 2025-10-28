@@ -1,0 +1,16 @@
+question_number,question_type,question_text,student_answer,correct_answer,marks_awarded,max_marks,feedback
+13,True/False,There are 0 balloons,False,False,1,1,Correct
+14,True/False,4 + 2 = 7,False,False,1,1,Correct
+15,True/False,A square is a solid shape,False,False,1,1,Correct
+16,True/False,A cylinder has both rectangle and circle faces,True,True,1,1,Correct
+17,True/False,8 minus 2 equals 6,True,True,1,1,Correct
+18,True/False,The mangoes are inside the bowl,True,True,1,1,Correct
+19,Matching,Match the shape with 3 corners,23,23,1,1,Correct
+20,Matching,Match the shape with circle,21,21,1,1,Correct
+21,Matching,Match the shape with both straight lines and curves,19,19,1,1,Correct
+22,Matching,Match the shape with sphere,24,24,1,1,Correct
+23,Matching,Match the shape with 5 sides,22,22,1,1,Correct
+24,Matching,Match the shape with only straight lines,20,20,1,1,Correct
+25,Fill in the blank,Write the subtraction sentence for the picture,7-2=5,7-2=5,1,1,Correct
+26,Fill in the blank,Write the subtraction sentence for the picture,5-1=4,5-1=4,1,1,Correct
+27,Fill in the blank,Write the flat shapes that he will get on tracing them,cirele,circle,0.5,1,Spelling mistake
